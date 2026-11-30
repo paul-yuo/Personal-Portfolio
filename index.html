@@ -7,6 +7,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('paul_portfolio_theme');
+                document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="styles.css">
     <title>Paul</title>
 </head>
@@ -23,8 +33,14 @@
         </div>
         <div class="header-meta">
             <span>Cavite, PH</span>
-            <span class="meta-divider">/</span>
-            <span>Portfolio &rsquo;26</span>
+            <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Toggle theme">
+                <span class="theme-toggle-track">
+                    <span class="theme-toggle-thumb">
+                        <i class="fa-solid fa-sun theme-icon icon-sun" aria-hidden="true"></i>
+                        <i class="fa-solid fa-moon theme-icon icon-moon" aria-hidden="true"></i>
+                    </span>
+                </span>
+            </button>
         </div>
     </header>
 
@@ -43,8 +59,8 @@
                 <span class="badge-dot"></span>
                 <span>Available for Opportunities</span>
             </div>
-            <h1>Aspiring <br><span>Web Developer</span></h1>
-            <p>I design and build clean, responsive websites while continuously learning modern web technologies.</p>
+            <h1>Aspiring <br><span>Data Analyst</span></h1>
+            <p>I turn raw data into clear, actionable insights through structured analysis, clean spreadsheets, and intuitive dashboards.</p>
             <div class="btn-container">
                 <a href="#contact" class="btn btn-primary">Get in Touch</a>
                 <a href="https://github.com/paul-yuo" target="_blank" rel="noopener noreferrer" class="btn github-btn">
@@ -55,7 +71,8 @@
         </div>
         <div class="hero-img">
             <div class="hero-img-wrapper">
-                <img src="images/Untitled-2.PNG" alt="Paul - Web Developer">
+                <img src="paul%20photos/paul-lightmode.jpg" alt="Paul - Data Analyst (Light Mode)" class="hero-photo photo-light">
+                <img src="paul%20photos/paul-darkmode.jpg" alt="Paul - Data Analyst (Dark Mode)" class="hero-photo photo-dark">
             </div>
         </div>
     </section>
@@ -64,9 +81,9 @@
         <section id="about" class="about wrapper">
             <span class="section-index">01 / INTRODUCTION</span>
             <h2>About Me</h2>
-            <p>Hi, I&rsquo;m <span>Paul Joseph Salgado</span>, a college student at CCAT, Cavite State University. I may not claim to have extraordinary talent, but I believe strongly in discipline, consistency, and continuous learning.</p>
-            <p>I have hands-on experience in multimedia design, working with tools like Figma, CapCut, and Adobe Photoshop. I&rsquo;m still learning and improving every day, driven by curiosity and the desire to grow my skills through practice and real projects.</p>
-            <p>I value progress over perfection and enjoy building things that help me learn, improve, and move forward.</p>
+            <p>Hi, I&rsquo;m <span>Paul Joseph Salgado</span>, a college student at CCAT, Cavite State University and an aspiring Data Analyst. I believe strongly in discipline, consistency, and continuous learning.</p>
+            <p>I enjoy cleaning, organizing, and analyzing data using tools like Microsoft Excel, SQL, Python, and interactive dashboards to uncover patterns that support smarter decisions. I&rsquo;m constantly sharpening my analytical and technical skills through practice and real-world projects.</p>
+            <p>I value progress over perfection and enjoy building data-driven solutions that bring clarity to complex information.</p>
 
             <a href="#experience" class="btn btn-outline">Explore Tools &amp; Certificates <i class="fa-solid fa-arrow-right"></i></a>
         </section>
@@ -76,6 +93,7 @@
             <h2>Featured Projects</h2>
 
             <div class="projects-container">
+                <!-- Project 1: PEMotion -->
                 <article class="project-card">
                     <div class="project-mockup">
                         <div class="mockup-window">
@@ -87,29 +105,24 @@
                                 </div>
                                 <div class="mockup-url-bar">
                                     <i class="fa-solid fa-lock"></i>
-                                    <span>smei-poms-2.0.internal/procurement</span>
+                                    <span class="mockup-url-text">pemotion://admin/dashboard-verification</span>
+                                </div>
+                                <div class="mockup-screen-dots" aria-label="Preview screens">
+                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 2"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 3"></button>
                                 </div>
                             </div>
-                            <div class="mockup-body">
-                                <div class="mockup-chip"><i class="fa-solid fa-shield-halved"></i> Enterprise Suite</div>
-                                <h4>SMEI POMS 2.0</h4>
-                                <p class="mockup-subtitle">Integrated Procurement &amp; Operations Management System</p>
-                                <div class="mockup-grid">
-                                    <div class="m-box">
-                                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                                        <span class="m-title">RFS &amp; PO</span>
-                                        <span class="m-desc">Requisition Flow</span>
-                                    </div>
-                                    <div class="m-box">
-                                        <i class="fa-solid fa-scale-balanced"></i>
-                                        <span class="m-title">Canvass</span>
-                                        <span class="m-desc">Quotation Matrix</span>
-                                    </div>
-                                    <div class="m-box">
-                                        <i class="fa-solid fa-receipt"></i>
-                                        <span class="m-title">PIS Slips</span>
-                                        <span class="m-desc">Disbursements</span>
-                                    </div>
+
+                            <div class="mockup-viewport">
+                                <div class="mockup-screen is-active" data-url="pemotion://admin/dashboard-verification">
+                                    <img src="images/projects/pemotion-1.webp" alt="PEMotion Admin Dashboard and Account Verification screens" class="mockup-screenshot" loading="lazy">
+                                </div>
+                                <div class="mockup-screen" data-url="pemotion://admin/classes-reports">
+                                    <img src="images/projects/pemotion-2.webp" alt="PEMotion Class Management and Campus Reports screens" class="mockup-screenshot" loading="lazy">
+                                </div>
+                                <div class="mockup-screen" data-url="pemotion://admin/dark-theme-analytics">
+                                    <img src="images/projects/pemotion-3.webp" alt="PEMotion Dark Theme Admin Dashboard and Reports screens" class="mockup-screenshot" loading="lazy">
                                 </div>
                             </div>
                         </div>
@@ -117,7 +130,79 @@
 
                     <div class="project-details">
                         <div class="project-badge-row">
-                            <span class="status-badge"><i class="fa-solid fa-bolt"></i> Featured Full-Stack</span>
+                            <span class="status-badge"><i class="fa-solid fa-mobile-screen-button"></i> Mobile &amp; Pose AI</span>
+                            <a href="https://github.com/paul-yuo/PEMotion" target="_blank" rel="noopener noreferrer" class="repo-badge">
+                                <i class="fa-brands fa-github"></i> paul-yuo/PEMotion
+                            </a>
+                        </div>
+
+                        <h3 class="project-title">PEMotion</h3>
+                        <p class="project-subtitle">PE Activity Management &amp; MediaPipe Pose Assessment</p>
+
+                        <p class="project-desc">
+                            Cross-platform mobile application built for Cavite State University &ndash; CCAT automating Physical Education activity workflows, facial verification, and real-time exercise posture grading using 33-point MediaPipe Pose Estimation.
+                        </p>
+
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Expo</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">MediaPipe</span>
+                            <span class="tech-tag">Supabase</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/paul-yuo/PEMotion" target="_blank" rel="noopener noreferrer" class="btn btn-github-action">
+                                <i class="fa-brands fa-github"></i>
+                                <span>View Repository</span>
+                            </a>
+                            <a href="https://github.com/paul-yuo/PEMotion/blob/main/docs/PEMOTION_FROM_SCRATCH_GUIDE.md" target="_blank" rel="noopener noreferrer" class="btn btn-docs-action">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Architecture Docs</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: SMEI Integrated Management System -->
+                <article class="project-card">
+                    <div class="project-mockup">
+                        <div class="mockup-window">
+                            <div class="mockup-header">
+                                <div class="mockup-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="mockup-url-bar">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span class="mockup-url-text">smei-poms-2.0.internal/dashboard</span>
+                                </div>
+                                <div class="mockup-screen-dots" aria-label="Preview screens">
+                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 2"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 3"></button>
+                                </div>
+                            </div>
+
+                            <div class="mockup-viewport">
+                                <div class="mockup-screen is-active" data-url="smei-poms-2.0.internal/dashboard">
+                                    <img src="images/projects/smei-1.webp" alt="SMEI POMS 2.0 Executive Dashboard" class="mockup-screenshot" loading="lazy">
+                                </div>
+                                <div class="mockup-screen" data-url="smei-poms-2.0.internal/canvass">
+                                    <img src="images/projects/smei-2.webp" alt="SMEI POMS 2.0 Canvass Sheets Directory" class="mockup-screenshot" loading="lazy">
+                                </div>
+                                <div class="mockup-screen" data-url="smei-poms-2.0.internal/purchase-orders">
+                                    <img src="images/projects/smei-3.webp" alt="SMEI POMS 2.0 Purchase Orders Directory" class="mockup-screenshot" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-badge-row">
+                            <span class="status-badge"><i class="fa-solid fa-bolt"></i> Enterprise Full-Stack</span>
                             <a href="https://github.com/paul-yuo/SMEI-Integrated-Management-System" target="_blank" rel="noopener noreferrer" class="repo-badge">
                                 <i class="fa-brands fa-github"></i> paul-yuo/SMEI-Integrated-Management-System
                             </a>
@@ -127,14 +212,8 @@
                         <p class="project-subtitle">Procurement &amp; Operations Management Suite (POMS 2.0)</p>
 
                         <p class="project-desc">
-                            A comprehensive full-stack enterprise web application supporting end-to-end supply requisitions (RFS), multi-supplier quotation comparisons, automated Purchase Order (PO) generation, and financial Payment Instruction Slips (PIS).
+                            End-to-end enterprise procurement platform automating Requests for Supply (RFS), multi-supplier quotation canvassing, Purchase Order (PO) Word/Excel exports, dual-signatory approvals, and Payment Instruction Slips (PIS).
                         </p>
-
-                        <ul class="project-features-list">
-                            <li><i class="fa-solid fa-circle-check"></i> Modular architecture with multi-supplier quotation bidding matrices</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Automated PO generation, Word document exports, and role-based permissions</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Real-time spending analytics, supplier directory, and Gemini AI integration</li>
-                        </ul>
 
                         <div class="project-tech-stack">
                             <span class="tech-tag">React</span>
@@ -153,6 +232,78 @@
                             <a href="https://github.com/paul-yuo/SMEI-Integrated-Management-System#readme" target="_blank" rel="noopener noreferrer" class="btn btn-docs-action">
                                 <i class="fa-solid fa-book-open"></i>
                                 <span>Documentation</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: MCGI Production Monitoring -->
+                <article class="project-card">
+                    <div class="project-mockup">
+                        <div class="mockup-window">
+                            <div class="mockup-header">
+                                <div class="mockup-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="mockup-url-bar">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span class="mockup-url-text">mcgi-monitor.vercel.app/login</span>
+                                </div>
+                                <div class="mockup-screen-dots" aria-label="Preview screens">
+                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 2"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 3"></button>
+                                </div>
+                            </div>
+
+                            <div class="mockup-viewport">
+                                <div class="mockup-screen is-active" data-url="mcgi-monitor.vercel.app/login">
+                                    <img src="images/projects/mcgi-1.webp" alt="MCGI Production Monitoring Sign-In Portal" class="mockup-screenshot" loading="lazy">
+                                </div>
+                                <div class="mockup-screen" data-url="mcgi-monitor.vercel.app/qr-entry">
+                                    <img src="images/projects/mcgi-2.webp" alt="MCGI Event Attendance Entry and QR Scanner" class="mockup-screenshot" loading="lazy">
+                                </div>
+                                <div class="mockup-screen" data-url="mcgi-monitor.vercel.app/attendance-sheet">
+                                    <img src="images/projects/mcgi-3.webp" alt="MCGI Attendance Sheet and Event Log" class="mockup-screenshot" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-badge-row">
+                            <span class="status-badge"><i class="fa-solid fa-shield-halved"></i> Web &amp; Desktop SPA</span>
+                            <a href="https://github.com/paul-yuo/MCGI-attendance-monitoring-system" target="_blank" rel="noopener noreferrer" class="repo-badge">
+                                <i class="fa-brands fa-github"></i> paul-yuo/MCGI-attendance-monitoring-system
+                            </a>
+                        </div>
+
+                        <h3 class="project-title">MCGI Production Monitoring</h3>
+                        <p class="project-subtitle">Attendance, Broadcast Duty &amp; Cryptographic QR Logger</p>
+
+                        <p class="project-desc">
+                            Offline-resilient web and Electron monitoring application unifying broadcast personnel duty tracking, gathering attendance logging, anti-replay cryptographic QR scanning, KPI risk analytics, and role-based access control.
+                        </p>
+
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Electron</span>
+                            <span class="tech-tag">Chart.js</span>
+                            <span class="tech-tag">WebGL</span>
+                        </div>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/paul-yuo/MCGI-attendance-monitoring-system" target="_blank" rel="noopener noreferrer" class="btn btn-github-action">
+                                <i class="fa-brands fa-github"></i>
+                                <span>View Repository</span>
+                            </a>
+                            <a href="https://mcgi-attendance-monitoring-system.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-docs-action">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Live Demo</span>
                             </a>
                         </div>
                     </div>
@@ -198,13 +349,17 @@
                             <img src="images/vscode.svg" alt="VS Code">
                             <span>VS Code</span>
                         </div>
-                        <div class="tool-item" title="Photoshop">
-                            <img src="images/photoshop.svg" alt="Photoshop">
-                            <span>Photoshop</span>
+                        <div class="tool-item" title="Antigravity">
+                            <img src="images/antigravity.svg" alt="Antigravity">
+                            <span>Antigravity</span>
                         </div>
                         <div class="tool-item" title="Figma">
                             <img src="images/figma.svg" alt="Figma">
                             <span>Figma</span>
+                        </div>
+                        <div class="tool-item" title="Microsoft Excel">
+                            <img src="images/excel.svg" alt="Microsoft Excel">
+                            <span>Microsoft Excel</span>
                         </div>
                         <div class="tool-item" title="Discord">
                             <img src="images/discord.svg" alt="Discord">

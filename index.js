@@ -63,9 +63,141 @@ function initIntroScreen() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    initIntroScreen();
+function initProjectPreviews() {
+    const cards = document.querySelectorAll('.project-card');
+    if (!cards.length) return;
 
+    const CYCLE_MS = 3200;
+    const controllers = [];
+
+    cards.forEach((card, cardIdx) => {
+        const screens = card.querySelectorAll('.mockup-screen');
+        const dots = card.querySelectorAll('.screen-dot');
+        const urlText = card.querySelector('.mockup-url-text');
+
+        if (screens.length < 2) return;
+
+        let currentIndex = 0;
+        let timerId = null;
+        let staggerId = null;
+        let isHovered = false;
+        let isVisible = true;
+
+        function showScreen(nextIndex) {
+            currentIndex = (nextIndex % screens.length + screens.length) % screens.length;
+
+            screens.forEach((screen, i) => {
+                screen.classList.toggle('is-active', i === currentIndex);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('is-active', i === currentIndex);
+            });
+
+            const nextUrl = screens[currentIndex].dataset.url;
+            if (urlText && nextUrl) {
+                urlText.style.opacity = '0.35';
+                setTimeout(() => {
+                    urlText.textContent = nextUrl;
+                    urlText.style.opacity = '1';
+                }, 120);
+            }
+        }
+
+        function stopCycle() {
+            clearTimeout(staggerId);
+            clearInterval(timerId);
+            timerId = null;
+        }
+
+        function startCycle(withStagger = false) {
+            stopCycle();
+            if (isHovered || !isVisible || document.hidden) return;
+
+            const beginInterval = () => {
+                if (isHovered || !isVisible || document.hidden) return;
+                timerId = setInterval(() => {
+                    showScreen(currentIndex + 1);
+                }, CYCLE_MS);
+            };
+
+            if (withStagger && cardIdx > 0) {
+                staggerId = setTimeout(beginInterval, cardIdx * 750);
+            } else {
+                beginInterval();
+            }
+        }
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                showScreen(idx);
+                startCycle(false);
+            });
+        });
+
+        card.addEventListener('mouseenter', () => {
+            isHovered = true;
+            stopCycle();
+        });
+
+        card.addEventListener('mouseleave', () => {
+            isHovered = false;
+            startCycle(false);
+        });
+
+        card.addEventListener('focusin', () => {
+            isHovered = true;
+            stopCycle();
+        });
+
+        card.addEventListener('focusout', (e) => {
+            if (!card.contains(e.relatedTarget)) {
+                isHovered = false;
+                startCycle(false);
+            }
+        });
+
+        controllers.push({
+            card,
+            setVisible: (visible) => {
+                isVisible = visible;
+                if (visible) {
+                    startCycle(false);
+                } else {
+                    stopCycle();
+                }
+            },
+            syncVisibility: () => {
+                if (document.hidden) {
+                    stopCycle();
+                } else {
+                    startCycle(false);
+                }
+            }
+        });
+
+        startCycle(true);
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const ctrl = controllers.find((c) => c.card === entry.target);
+                if (ctrl) {
+                    ctrl.setVisible(entry.isIntersecting);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        controllers.forEach((ctrl) => observer.observe(ctrl.card));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        controllers.forEach((ctrl) => ctrl.syncVisibility());
+    });
+}
+
+function initCertificateCarousel() {
     const certificateCard = document.querySelector('.certificate-card');
     const certificates = document.querySelector('.certificate-card .certificates');
     const originalItems = document.querySelectorAll('.certificate-card .certificates .item');
@@ -74,6 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = document.getElementById('next');
 
     if (!certificates || originalItems.length === 0) return;
+
+    const CERT_SLIDE_TRANSITION = 'left 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+    const AUTO_SLIDE_MS = 3000;
+    const SAFETY_SNAP_MS = 620;
 
     const numOriginals = originalItems.length;
     let active = 0;
@@ -117,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!smooth) {
             certificates.style.transition = 'none';
         } else {
-            certificates.style.transition = 'left 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
+            certificates.style.transition = CERT_SLIDE_TRANSITION;
         }
 
         const cardWidth = certificateCard.offsetWidth;
@@ -128,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!smooth) {
             certificates.offsetHeight; // Force reflow
-            certificates.style.transition = 'left 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
+            certificates.style.transition = CERT_SLIDE_TRANSITION;
         }
     }
 
@@ -142,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(safetyTimeout);
         safetyTimeout = setTimeout(() => {
             checkInfiniteSnap();
-        }, 850);
+        }, SAFETY_SNAP_MS);
     }
 
     function slidePrev() {
@@ -155,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(safetyTimeout);
         safetyTimeout = setTimeout(() => {
             checkInfiniteSnap();
-        }, 850);
+        }, SAFETY_SNAP_MS);
     }
 
     function checkInfiniteSnap() {
@@ -164,13 +300,13 @@ document.addEventListener('DOMContentLoaded', () => {
             active = active - numOriginals;
             setSliderPosition(false);
             certificates.offsetHeight;
-            certificates.style.transition = 'left 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
+            certificates.style.transition = CERT_SLIDE_TRANSITION;
         } else if (active < 0) {
             certificates.style.transition = 'none';
             active = active + numOriginals;
             setSliderPosition(false);
             certificates.offsetHeight;
-            certificates.style.transition = 'left 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
+            certificates.style.transition = CERT_SLIDE_TRANSITION;
         }
         isSliding = false;
     }
@@ -185,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearInterval(refreshSlider);
         refreshSlider = setInterval(() => {
             slideNext();
-        }, 3500);
+        }, AUTO_SLIDE_MS);
     }
 
     function stopAutoSlide() {
@@ -263,4 +399,41 @@ document.addEventListener('DOMContentLoaded', () => {
     setSliderPosition(false);
     updateDots();
     startAutoSlide();
+}
+
+function initThemeToggle() {
+    const toggleBtn = document.getElementById('themeToggle');
+    if (!toggleBtn) return;
+
+    const STORAGE_KEY = 'paul_portfolio_theme';
+
+    function syncButtonState(theme) {
+        const isDark = theme === 'dark';
+        toggleBtn.setAttribute('aria-checked', String(isDark));
+        toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    syncButtonState(currentTheme);
+
+    toggleBtn.addEventListener('click', () => {
+        const activeTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        syncButtonState(nextTheme);
+
+        try {
+            localStorage.setItem(STORAGE_KEY, nextTheme);
+        } catch {
+            // Ignore storage errors in restricted environments
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
+    initIntroScreen();
+    initProjectPreviews();
+    initCertificateCarousel();
 });
