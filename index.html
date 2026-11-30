@@ -3,23 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/styles.css">
-    <title>Paul's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+    <title>Paul</title>
 </head>
 <body>
-    <div class="navbar">
-        <nav>
-            <img src="images/paul-icon.jpeg" alt="Paul profile picture">
-        
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Projects</a></li>
-                <li><a href="#">Skills</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-            <button class="hire-btn">Hire Me</button>
-        </nav>
+    <!-- Minimal Modern White Intro Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-grow"></div>
+        <h1 class="loader-title">Paul.</h1>
     </div>
-    
+
+    <header class="header">
+        <div class="logo">
+            <a href="#">Paul.</a>
+        </div>
+        <div class="header-meta">
+            <span>Cavite, PH</span>
+            <span class="meta-divider">/</span>
+            <span>Portfolio &rsquo;26</span>
+        </div>
+    </header>
+
+    <nav class="navbar" aria-label="Primary Navigation">
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Available for Opportunities</span>
+            </div>
+            <h1>Aspiring <br><span>Web Developer</span></h1>
+            <p>I design and build clean, responsive websites while continuously learning modern web technologies.</p>
+            <div class="btn-container">
+                <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                <a href="https://github.com/paul-yuo" target="_blank" rel="noopener noreferrer" class="btn github-btn">
+                    GitHub
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <div class="hero-img-wrapper">
+                <img src="images/Untitled-2.PNG" alt="Paul - Web Developer">
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="about" class="about wrapper">
+            <span class="section-index">01 / INTRODUCTION</span>
+            <h2>About Me</h2>
+            <p>Hi, I&rsquo;m <span>Paul Joseph Salgado</span>, a college student at CCAT, Cavite State University. I may not claim to have extraordinary talent, but I believe strongly in discipline, consistency, and continuous learning.</p>
+            <p>I have hands-on experience in multimedia design, working with tools like Figma, CapCut, and Adobe Photoshop. I&rsquo;m still learning and improving every day, driven by curiosity and the desire to grow my skills through practice and real projects.</p>
+            <p>I value progress over perfection and enjoy building things that help me learn, improve, and move forward.</p>
+
+            <a href="#experience" class="btn btn-outline">Explore Tools &amp; Certificates <i class="fa-solid fa-arrow-right"></i></a>
+        </section>
+
+        <section id="projects" class="projects wrapper">
+            <span class="section-index">02 / SELECTED WORK</span>
+            <h2>Featured Projects</h2>
+
+            <div class="projects-container">
+                <article class="project-card">
+                    <div class="project-mockup">
+                        <div class="mockup-window">
+                            <div class="mockup-header">
+                                <div class="mockup-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="mockup-url-bar">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span>smei-poms-2.0.internal/procurement</span>
+                                </div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-chip"><i class="fa-solid fa-shield-halved"></i> Enterprise Suite</div>
+                                <h4>SMEI POMS 2.0</h4>
+                                <p class="mockup-subtitle">Integrated Procurement &amp; Operations Management System</p>
+                                <div class="mockup-grid">
+                                    <div class="m-box">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                                        <span class="m-title">RFS &amp; PO</span>
+                                        <span class="m-desc">Requisition Flow</span>
+                                    </div>
+                                    <div class="m-box">
+                                        <i class="fa-solid fa-scale-balanced"></i>
+                                        <span class="m-title">Canvass</span>
+                                        <span class="m-desc">Quotation Matrix</span>
+                                    </div>
+                                    <div class="m-box">
+                                        <i class="fa-solid fa-receipt"></i>
+                                        <span class="m-title">PIS Slips</span>
+                                        <span class="m-desc">Disbursements</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-badge-row">
+                            <span class="status-badge"><i class="fa-solid fa-bolt"></i> Featured Full-Stack</span>
+                            <a href="https://github.com/paul-yuo/SMEI-Integrated-Management-System" target="_blank" rel="noopener noreferrer" class="repo-badge">
+                                <i class="fa-brands fa-github"></i> paul-yuo/SMEI-Integrated-Management-System
+                            </a>
+                        </div>
+
+                        <h3 class="project-title">SMEI Integrated Management System</h3>
+                        <p class="project-subtitle">Procurement &amp; Operations Management Suite (POMS 2.0)</p>
+
+                        <p class="project-desc">
+                            A comprehensive full-stack enterprise web application supporting end-to-end supply requisitions (RFS), multi-supplier quotation comparisons, automated Purchase Order (PO) generation, and financial Payment Instruction Slips (PIS).
+                        </p>
+
+                        <ul class="project-features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Modular architecture with multi-supplier quotation bidding matrices</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automated PO generation, Word document exports, and role-based permissions</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Real-time spending analytics, supplier directory, and Gemini AI integration</li>
+                        </ul>
+
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Firestore</span>
+                            <span class="tech-tag">Gemini AI</span>
+                        </div>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/paul-yuo/SMEI-Integrated-Management-System" target="_blank" rel="noopener noreferrer" class="btn btn-github-action">
+                                <i class="fa-brands fa-github"></i>
+                                <span>View Repository</span>
+                            </a>
+                            <a href="https://github.com/paul-yuo/SMEI-Integrated-Management-System#readme" target="_blank" rel="noopener noreferrer" class="btn btn-docs-action">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Documentation</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience" class="experience wrapper">
+            <span class="section-index">03 / CREDENTIALS &amp; TOOLKIT</span>
+            <h2>Tech Stack &amp; Certificates</h2>
+
+            <div class="experience-container">
+                <div class="certificate-card">
+                    <div class="certificates">
+                        <div class="item"><img src="images/cer1.png" alt="Certificate 1"></div>
+                        <div class="item"><img src="images/cer2.png" alt="Certificate 2"></div>
+                        <div class="item"><img src="images/cer3.png" alt="Certificate 3"></div>
+                        <div class="item"><img src="images/cer4.png" alt="Certificate 4"></div>
+                        <div class="item"><img src="images/cer5.png" alt="Certificate 5"></div>
+                    </div>
+
+                    <div class="certificate-buttons">
+                        <button id="prev" aria-label="Previous Certificate"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button id="next" aria-label="Next Certificate"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <ul class="dots">
+                        <li class="active"></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <span class="tool-card-label">Daily Toolkit</span>
+                        <span class="tool-card-sub">Design &amp; Development Software</span>
+                    </div>
+                    <div class="tool-items-grid">
+                        <div class="tool-item" title="VS Code">
+                            <img src="images/vscode.svg" alt="VS Code">
+                            <span>VS Code</span>
+                        </div>
+                        <div class="tool-item" title="Photoshop">
+                            <img src="images/photoshop.svg" alt="Photoshop">
+                            <span>Photoshop</span>
+                        </div>
+                        <div class="tool-item" title="Figma">
+                            <img src="images/figma.svg" alt="Figma">
+                            <span>Figma</span>
+                        </div>
+                        <div class="tool-item" title="Discord">
+                            <img src="images/discord.svg" alt="Discord">
+                            <span>Discord</span>
+                        </div>
+                        <div class="tool-item" title="CapCut">
+                            <img src="images/capcut.svg" alt="CapCut">
+                            <span>CapCut</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="footer">
+        <div class="links">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="social-links">
+            <ul>
+                <li><a href="#" class="fb" aria-label="Facebook"><i class="fa-brands fa-square-facebook"></i></a></li>
+                <li><a href="#" class="ig" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a></li>
+                <li><a href="#" class="dc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a></li>
+                <li><a href="https://github.com/paul-yuo" target="_blank" rel="noopener noreferrer" class="git" aria-label="GitHub"><i class="fa-brands fa-square-github"></i></a></li>
+            </ul>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 Paul Joseph Salgado. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>
