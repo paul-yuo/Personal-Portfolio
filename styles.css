@@ -896,6 +896,7 @@ html[data-theme="dark"] .photo-dark {
 }
 
 .certificate-card,
+.badges-card,
 .tool-card {
     background: var(--bg-card);
     border: 1px solid var(--border-hairline);
@@ -905,6 +906,7 @@ html[data-theme="dark"] .photo-dark {
 }
 
 .certificate-card:hover,
+.badges-card:hover,
 .tool-card:hover {
     border-color: var(--border-strong);
     box-shadow: var(--shadow-lg);
@@ -1029,6 +1031,81 @@ html[data-theme="dark"] .photo-dark {
 .dots li.active {
     width: 28px;
     background-color: var(--text-main);
+}
+
+/* Verified Credly Badges Card */
+.badges-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 26px 32px;
+}
+
+.badges-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.badge-item:hover {
+    transform: translateY(-2px);
+    background: var(--bg-card);
+    border-color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-item img {
+    width: 64px;
+    height: 54px;
+    object-fit: contain;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.badge-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.badge-info strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.25;
+}
+
+.badge-info span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.badge-item:hover .badge-info span {
+    color: var(--text-main);
 }
 
 /* Daily Toolkit Card */
@@ -1207,6 +1284,14 @@ html[data-theme="dark"] .tool-item img[src*="capcut.svg"] {
     .project-card {
         width: 100%;
         padding: 24px 20px;
+    }
+
+    .badges-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .badges-card {
+        padding: 24px;
     }
 
     .tool-card {
