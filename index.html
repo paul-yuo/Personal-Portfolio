@@ -85,7 +85,7 @@
     </section>
 
     <main>
-        <section id="about" class="about wrapper">
+        <section id="about" class="about wrapper reveal-on-scroll">
             <span class="section-index">01 / INTRODUCTION</span>
             <h2>About Me</h2>
             <p>Hi, I&rsquo;m <span>Paul Joseph Salgado</span>, a college student at CCAT, Cavite State University and an aspiring AI Automation builder. I believe strongly in discipline, consistency, and continuous learning.</p>
@@ -101,7 +101,7 @@
 
             <div class="projects-container">
                 <!-- Project 1: PEMotion -->
-                <article class="project-card">
+                <article class="project-card reveal-on-scroll">
                     <div class="project-mockup">
                         <div class="mockup-window">
                             <div class="mockup-header">
@@ -115,9 +115,9 @@
                                     <span class="mockup-url-text">pemotion://admin/dashboard-verification</span>
                                 </div>
                                 <div class="mockup-screen-dots" aria-label="Preview screens">
-                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1"></button>
-                                    <button type="button" class="screen-dot" aria-label="View screen 2"></button>
-                                    <button type="button" class="screen-dot" aria-label="View screen 3"></button>
+                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1" aria-pressed="true"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 2" aria-pressed="false"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 3" aria-pressed="false"></button>
                                 </div>
                             </div>
 
@@ -131,6 +131,12 @@
                                 <div class="mockup-screen" data-url="pemotion://admin/dark-theme-analytics">
                                     <img src="images/projects/pemotion-3.webp" alt="PEMotion Dark Theme Admin Dashboard and Reports screens" class="mockup-screenshot" loading="lazy">
                                 </div>
+                            </div>
+
+                            <div class="mockup-screen-tabs" role="group" aria-label="PEMotion interface views">
+                                <button type="button" class="screen-tab is-active" aria-pressed="true"><span class="tab-num">01</span> Admin &amp; Verification</button>
+                                <button type="button" class="screen-tab" aria-pressed="false"><span class="tab-num">02</span> Classes &amp; Reports</button>
+                                <button type="button" class="screen-tab" aria-pressed="false"><span class="tab-num">03</span> Dark Analytics</button>
                             </div>
                         </div>
                     </div>
@@ -173,7 +179,7 @@
                 </article>
 
                 <!-- Project 2: SMEI Integrated Management System -->
-                <article class="project-card">
+                <article class="project-card reveal-on-scroll">
                     <div class="project-mockup">
                         <div class="mockup-window">
                             <div class="mockup-header">
@@ -187,9 +193,9 @@
                                     <span class="mockup-url-text">smei-poms-2.0.internal/dashboard</span>
                                 </div>
                                 <div class="mockup-screen-dots" aria-label="Preview screens">
-                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1"></button>
-                                    <button type="button" class="screen-dot" aria-label="View screen 2"></button>
-                                    <button type="button" class="screen-dot" aria-label="View screen 3"></button>
+                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1" aria-pressed="true"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 2" aria-pressed="false"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 3" aria-pressed="false"></button>
                                 </div>
                             </div>
 
@@ -203,6 +209,12 @@
                                 <div class="mockup-screen" data-url="smei-poms-2.0.internal/purchase-orders">
                                     <img src="images/projects/smei-3.webp" alt="SMEI POMS 2.0 Purchase Orders Directory" class="mockup-screenshot" loading="lazy">
                                 </div>
+                            </div>
+
+                            <div class="mockup-screen-tabs" role="group" aria-label="SMEI POMS 2.0 interface views">
+                                <button type="button" class="screen-tab is-active" aria-pressed="true"><span class="tab-num">01</span> Executive Dashboard</button>
+                                <button type="button" class="screen-tab" aria-pressed="false"><span class="tab-num">02</span> Canvass Sheets</button>
+                                <button type="button" class="screen-tab" aria-pressed="false"><span class="tab-num">03</span> Purchase Orders</button>
                             </div>
                         </div>
                     </div>
@@ -245,7 +257,7 @@
                 </article>
 
                 <!-- Project 3: MCGI Production Monitoring -->
-                <article class="project-card">
+                <article class="project-card reveal-on-scroll">
                     <div class="project-mockup">
                         <div class="mockup-window">
                             <div class="mockup-header">
@@ -259,9 +271,9 @@
                                     <span class="mockup-url-text">mcgi-monitor.vercel.app/login</span>
                                 </div>
                                 <div class="mockup-screen-dots" aria-label="Preview screens">
-                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1"></button>
-                                    <button type="button" class="screen-dot" aria-label="View screen 2"></button>
-                                    <button type="button" class="screen-dot" aria-label="View screen 3"></button>
+                                    <button type="button" class="screen-dot is-active" aria-label="View screen 1" aria-pressed="true"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 2" aria-pressed="false"></button>
+                                    <button type="button" class="screen-dot" aria-label="View screen 3" aria-pressed="false"></button>
                                 </div>
                             </div>
 
@@ -275,6 +287,12 @@
                                 <div class="mockup-screen" data-url="mcgi-monitor.vercel.app/attendance-sheet">
                                     <img src="images/projects/mcgi-3.webp" alt="MCGI Attendance Sheet and Event Log" class="mockup-screenshot" loading="lazy">
                                 </div>
+                            </div>
+
+                            <div class="mockup-screen-tabs" role="group" aria-label="MCGI Production Monitoring interface views">
+                                <button type="button" class="screen-tab is-active" aria-pressed="true"><span class="tab-num">01</span> Sign-In Portal</button>
+                                <button type="button" class="screen-tab" aria-pressed="false"><span class="tab-num">02</span> QR Entry</button>
+                                <button type="button" class="screen-tab" aria-pressed="false"><span class="tab-num">03</span> Attendance Log</button>
                             </div>
                         </div>
                     </div>
@@ -318,7 +336,7 @@
             </div>
         </section>
 
-        <section id="experience" class="experience wrapper">
+        <section id="experience" class="experience wrapper reveal-on-scroll">
             <span class="section-index">03 / CREDENTIALS &amp; TOOLKIT</span>
             <h2>Tech Stack &amp; Certificates</h2>
 
@@ -424,7 +442,7 @@
         </section>
     </main>
 
-    <footer id="contact" class="footer">
+    <footer id="contact" class="footer reveal-on-scroll">
         <div class="links">
             <ul>
                 <li><a href="#about">About</a></li>
@@ -433,6 +451,12 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
+
+        <button type="button" id="copyEmailBtn" class="copy-email-btn" data-email="pauljosephsalgado584@gmail.com" aria-label="Copy email address pauljosephsalgado584@gmail.com">
+            <i class="fa-regular fa-envelope copy-email-leading" aria-hidden="true"></i>
+            <span class="copy-email-text">pauljosephsalgado584@gmail.com</span>
+            <i class="fa-regular fa-copy copy-email-trailing" aria-hidden="true"></i>
+        </button>
 
         <div class="social-links">
             <ul>
