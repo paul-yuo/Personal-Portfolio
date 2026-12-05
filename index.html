@@ -35,25 +35,37 @@
     </div>
 
     <header class="header">
-        <nav class="navbar" aria-label="Primary Navigation">
-            <ul>
-                <li><a href="#home" class="is-active" aria-current="location">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileSidebar">
+            <span class="hamburger-bar" aria-hidden="true"></span>
+            <span class="hamburger-bar" aria-hidden="true"></span>
+            <span class="hamburger-bar" aria-hidden="true"></span>
+        </button>
 
-        <div class="header-meta">
-            <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Toggle theme">
-                <i class="fa-solid fa-sun theme-icon icon-sun" aria-hidden="true"></i>
-                <i class="fa-solid fa-moon theme-icon icon-moon" aria-hidden="true"></i>
-            </button>
-            <a href="#contact" class="header-cta-btn">
-                <span>Contact me</span>
-                <span class="cta-arrow" aria-hidden="true">&#8599;</span>
-            </a>
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <div id="mobileSidebar" class="nav-drawer">
+            <span class="sidebar-eyebrow" aria-hidden="true">Navigation</span>
+
+            <nav class="navbar" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="#home" class="is-active" aria-current="location">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-meta">
+                <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Toggle theme">
+                    <i class="fa-solid fa-sun theme-icon icon-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon theme-icon icon-moon" aria-hidden="true"></i>
+                </button>
+                <a href="#contact" class="header-cta-btn">
+                    <span>Contact me</span>
+                    <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -343,7 +355,7 @@
             </div>
         </section>
 
-        <section id="experience" class="experience wrapper reveal-on-scroll">
+        <section id="experience" class="experience wrapper">
             <span class="section-index">03 / CREDENTIALS &amp; TOOLKIT</span>
             <h2>Tech Stack &amp; Certificates</h2>
 
