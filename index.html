@@ -35,52 +35,61 @@
     </div>
 
     <header class="header">
-        <div class="logo">
-            <a href="#">Paul.</a>
-        </div>
+        <nav class="navbar" aria-label="Primary Navigation">
+            <ul>
+                <li><a href="#home" class="is-active" aria-current="location">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
         <div class="header-meta">
-            <span>Cavite, PH</span>
             <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Toggle theme">
-                <span class="theme-toggle-track">
-                    <span class="theme-toggle-thumb">
-                        <i class="fa-solid fa-sun theme-icon icon-sun" aria-hidden="true"></i>
-                        <i class="fa-solid fa-moon theme-icon icon-moon" aria-hidden="true"></i>
-                    </span>
-                </span>
+                <i class="fa-solid fa-sun theme-icon icon-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon theme-icon icon-moon" aria-hidden="true"></i>
             </button>
+            <a href="#contact" class="header-cta-btn">
+                <span>Contact me</span>
+                <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+            </a>
         </div>
     </header>
 
-    <nav class="navbar" aria-label="Primary Navigation">
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <section class="hero">
-        <div class="content">
+    <section id="home" class="hero">
+        <div class="hero-left-copy">
             <div class="hero-badge">
                 <span class="badge-dot"></span>
                 <span>Available for Opportunities</span>
             </div>
-            <h1>Aspiring <br><span>AI Automation</span></h1>
-            <p>I design and build intelligent workflows, AI-assisted tools, and automated systems that eliminate repetitive work and solve real-world problems.</p>
+            <span class="hero-accent-line" aria-hidden="true"></span>
+            <h1 class="hero-editorial">
+                <span class="copy-strong">Aspiring AI Automation</span>
+                <span class="copy-muted">building intelligent workflows from prompts to systems,</span>
+                <span class="copy-strong">practical by design, automated at core.</span>
+            </h1>
             <div class="btn-container">
-                <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                <a href="https://github.com/paul-yuo" target="_blank" rel="noopener noreferrer" class="btn github-btn">
+                <a href="#projects" class="btn btn-primary hero-action-btn">Explore Work</a>
+                <a href="https://github.com/paul-yuo" target="_blank" rel="noopener noreferrer" class="btn github-btn hero-action-btn">
                     GitHub
                     <i class="fa-brands fa-github"></i>
                 </a>
             </div>
         </div>
-        <div class="hero-img">
+
+        <div class="hero-visual-stage">
+            <div class="hero-wordmark hero-wordmark-back" aria-hidden="true"><span class="wordmark-char-mask"><span class="wordmark-char">P</span></span><span class="wordmark-char-mask"><span class="wordmark-char">A</span></span><span class="wordmark-char-mask"><span class="wordmark-char">U</span></span><span class="wordmark-char-mask"><span class="wordmark-char">L</span></span></div>
             <div class="hero-img-wrapper">
-                <img src="paul%20photos/paul-lightmode.jpg" alt="Paul - AI Automation (Light Mode)" class="hero-photo photo-light">
-                <img src="paul%20photos/paul-darkmode.jpg" alt="Paul - AI Automation (Dark Mode)" class="hero-photo photo-dark">
+                <img src="paul%20photos/paul-lightmode-cutout.webp" alt="Paul - AI Automation (Light Mode)" class="hero-photo photo-light">
+                <img src="paul%20photos/paul-darkmode-cutout.webp" alt="Paul - AI Automation (Dark Mode)" class="hero-photo photo-dark">
             </div>
+            <div class="hero-wordmark hero-wordmark-front" aria-hidden="true"><span class="wordmark-char-mask"><span class="wordmark-char">P</span></span><span class="wordmark-char-mask"><span class="wordmark-char">A</span></span><span class="wordmark-char-mask"><span class="wordmark-char">U</span></span><span class="wordmark-char-mask"><span class="wordmark-char">L</span></span></div>
+        </div>
+
+        <div class="hero-right-vertical" aria-hidden="true">
+            <span class="vertical-col vertical-col-primary">AI AUTOMATION</span>
+            <span class="vertical-col vertical-col-muted">CAVITE &middot; PH</span>
         </div>
     </section>
 
@@ -443,6 +452,7 @@
     <footer id="contact" class="footer reveal-on-scroll">
         <div class="links">
             <ul>
+                <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>

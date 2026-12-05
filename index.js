@@ -63,6 +63,255 @@ function initIntroScreen() {
     }
 }
 
+function initHeroEntrance() {
+    const hero = document.getElementById('home');
+    if (!hero) return;
+
+    const prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const navbar = document.querySelector('.navbar');
+    const headerMeta = document.querySelector('.header-meta');
+    const imgWrapper = hero.querySelector('.hero-img-wrapper');
+    const badge = hero.querySelector('.hero-badge');
+    const accentLine = hero.querySelector('.hero-accent-line');
+    const editorialHeading = hero.querySelector('.hero-editorial');
+    const buttons = Array.from(hero.querySelectorAll('.btn-container .btn'));
+    const backChars = Array.from(hero.querySelectorAll('.hero-wordmark-back .wordmark-char'));
+    const frontChars = Array.from(hero.querySelectorAll('.hero-wordmark-front .wordmark-char'));
+    const verticalCols = Array.from(hero.querySelectorAll('.hero-right-vertical .vertical-col'));
+
+    const editorialWords = [];
+    if (editorialHeading) {
+        const plainText = editorialHeading.textContent.replace(/\s+/g, ' ').trim();
+        editorialHeading.setAttribute('aria-label', plainText);
+
+        const spans = Array.from(editorialHeading.querySelectorAll('.copy-strong, .copy-muted'));
+        spans.forEach((span) => {
+            span.setAttribute('aria-hidden', 'true');
+            const words = span.textContent.trim().split(/\s+/).filter(Boolean);
+            span.textContent = '';
+
+            words.forEach((word, idx) => {
+                if (idx > 0) {
+                    span.appendChild(document.createTextNode(' '));
+                }
+                const mask = document.createElement('span');
+                mask.className = 'hero-word-mask';
+
+                const wordEl = document.createElement('span');
+                wordEl.className = 'hero-word';
+                wordEl.textContent = word;
+
+                mask.appendChild(wordEl);
+                span.appendChild(mask);
+                editorialWords.push(wordEl);
+            });
+        });
+    }
+
+    const headerControls = [navbar, headerMeta].filter(Boolean);
+    const charCount = Math.max(backChars.length, frontChars.length);
+
+    function clearAnimatedStyles() {
+        const targets = [
+            ...headerControls,
+            imgWrapper,
+            badge,
+            accentLine,
+            ...buttons,
+            ...verticalCols,
+            ...editorialWords,
+            ...backChars,
+            ...frontChars
+        ].filter(Boolean);
+
+        targets.forEach((el) => {
+            el.style.removeProperty('opacity');
+            el.style.removeProperty('transform');
+            el.style.removeProperty('filter');
+            el.style.removeProperty('clip-path');
+            el.style.removeProperty('transition');
+        });
+    }
+
+    if (window.gsap) {
+        if (headerControls.length) gsap.set(headerControls, { y: -28, opacity: 0 });
+        if (imgWrapper) gsap.set(imgWrapper, { y: 34, scale: 1.04, opacity: 0, filter: 'blur(10px)' });
+        if (badge) gsap.set(badge, { y: 16, opacity: 0 });
+        if (accentLine) gsap.set(accentLine, { scaleX: 0, opacity: 0 });
+        if (editorialWords.length) gsap.set(editorialWords, { yPercent: 115 });
+        if (buttons.length) gsap.set(buttons, { y: 16, opacity: 0 });
+        if (backChars.length) gsap.set(backChars, { yPercent: 115 });
+        if (frontChars.length) gsap.set(frontChars, { yPercent: 115 });
+        if (verticalCols.length) {
+            gsap.set(verticalCols, { clipPath: 'inset(0% 0% 100% 0%)', y: -10, opacity: 0 });
+        }
+
+        const tl = gsap.timeline({
+            delay: 1.42,
+            onComplete: () => {
+                gsap.set(
+                    [
+                        ...headerControls,
+                        imgWrapper,
+                        badge,
+                        accentLine,
+                        ...buttons,
+                        ...verticalCols,
+                        ...editorialWords,
+                        ...backChars,
+                        ...frontChars
+                    ].filter(Boolean),
+                    { clearProps: 'transform,opacity,filter,clipPath' }
+                );
+            }
+        });
+
+        // Stage 1: Centered cutout portrait appears first
+        if (imgWrapper) {
+            tl.to(imgWrapper, {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.9,
+                ease: 'power3.out'
+            });
+        }
+
+        // Stage 2: Top pill navbar and controls drop down cleanly
+        if (headerControls.length) {
+            tl.to(
+                headerControls,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.55,
+                    stagger: 0.08,
+                    ease: 'power3.out'
+                },
+                imgWrapper ? '-=0.48' : 0
+            );
+        }
+
+        // Stage 3: Giant PAUL wordmark rises character-by-character behind/over torso in lockstep
+        tl.addLabel('wordmark', imgWrapper ? '-=0.35' : 0);
+        for (let i = 0; i < charCount; i++) {
+            const pair = [backChars[i], frontChars[i]].filter(Boolean);
+            if (pair.length) {
+                tl.to(
+                    pair,
+                    {
+                        yPercent: 0,
+                        duration: 0.72,
+                        ease: 'power3.out'
+                    },
+                    `wordmark+=${(i * 0.11).toFixed(2)}`
+                );
+            }
+        }
+
+        // Stage 4: Left badge, horizontal rule, editorial words, and action buttons
+        if (badge) {
+            tl.to(
+                badge,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.45,
+                    ease: 'power3.out'
+                },
+                'wordmark+=0.18'
+            );
+        }
+
+        if (accentLine) {
+            tl.to(
+                accentLine,
+                {
+                    scaleX: 1,
+                    opacity: 1,
+                    duration: 0.42,
+                    ease: 'power3.out'
+                },
+                badge ? '-=0.24' : 'wordmark+=0.22'
+            );
+        }
+
+        if (editorialWords.length) {
+            tl.to(
+                editorialWords,
+                {
+                    yPercent: 0,
+                    duration: 0.52,
+                    stagger: 0.042,
+                    ease: 'power3.out'
+                },
+                '-=0.22'
+            );
+        }
+
+        if (buttons.length) {
+            tl.to(
+                buttons,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.48,
+                    stagger: 0.08,
+                    ease: 'power3.out'
+                },
+                '-=0.28'
+            );
+        }
+
+        // Stage 5: Right vertical typography wipes cleanly top-to-bottom
+        if (verticalCols.length) {
+            tl.to(
+                verticalCols,
+                {
+                    clipPath: 'inset(0% 0% 0% 0%)',
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.14,
+                    ease: 'power2.out'
+                },
+                'wordmark+=0.34'
+            );
+        }
+
+        // Safety fail-safe in case backgrounded tab throttles timers
+        setTimeout(() => {
+            if (tl.isActive()) {
+                tl.progress(1);
+            }
+            clearAnimatedStyles();
+        }, 5000);
+        return;
+    }
+
+    // CSS-only fallback when GSAP is unavailable
+    const fadeNodes = [...headerControls, imgWrapper, badge, accentLine, ...buttons, ...verticalCols].filter(Boolean);
+    fadeNodes.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(14px)';
+    });
+
+    setTimeout(() => {
+        fadeNodes.forEach((el, idx) => {
+            el.style.transition = `opacity 0.55s ease ${idx * 55}ms, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 55}ms`;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+
+        setTimeout(clearAnimatedStyles, 1600);
+    }, 1400);
+}
+
 function initProjectPreviews() {
     const cards = document.querySelectorAll('.project-card');
     if (!cards.length) return;
@@ -424,6 +673,7 @@ function initThemeToggle() {
     if (!toggleBtn) return;
 
     const STORAGE_KEY = 'paul_portfolio_theme';
+    let activeTransition = null;
 
     function syncButtonState(theme) {
         const isDark = theme === 'dark';
@@ -431,21 +681,86 @@ function initThemeToggle() {
         toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     }
 
-    const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    syncButtonState(currentTheme);
-
-    toggleBtn.addEventListener('click', () => {
-        const activeTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
-
-        document.documentElement.setAttribute('data-theme', nextTheme);
-        syncButtonState(nextTheme);
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        syncButtonState(theme);
 
         try {
-            localStorage.setItem(STORAGE_KEY, nextTheme);
+            localStorage.setItem(STORAGE_KEY, theme);
         } catch {
             // Ignore storage errors in restricted environments
         }
+    }
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    syncButtonState(currentTheme);
+
+    toggleBtn.addEventListener('click', (event) => {
+        const activeTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+
+        const prefersReducedMotion =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (typeof document.startViewTransition !== 'function' || prefersReducedMotion) {
+            applyTheme(nextTheme);
+            return;
+        }
+
+        if (activeTransition && typeof activeTransition.skipTransition === 'function') {
+            activeTransition.skipTransition();
+        }
+
+        const rect = toggleBtn.getBoundingClientRect();
+        const originX =
+            event && typeof event.clientX === 'number' && event.clientX > 0
+                ? event.clientX
+                : rect.left + rect.width / 2;
+        const originY =
+            event && typeof event.clientY === 'number' && event.clientY > 0
+                ? event.clientY
+                : rect.top + rect.height / 2;
+
+        const maxX = Math.max(originX, window.innerWidth - originX);
+        const maxY = Math.max(originY, window.innerHeight - originY);
+        const endRadius = Math.hypot(maxX, maxY);
+
+        const transition = document.startViewTransition(() => {
+            document.documentElement.classList.add('is-theme-transitioning');
+            applyTheme(nextTheme);
+        });
+
+        activeTransition = transition;
+
+        transition.ready
+            .then(() => {
+                document.documentElement.animate(
+                    {
+                        clipPath: [
+                            `circle(0px at ${originX}px ${originY}px)`,
+                            `circle(${endRadius}px at ${originX}px ${originY}px)`
+                        ]
+                    },
+                    {
+                        duration: 620,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        pseudoElement: '::view-transition-new(root)'
+                    }
+                );
+            })
+            .catch(() => {
+                // Fallback safely if View Transition animation is interrupted
+            });
+
+        transition.finished
+            .catch(() => {})
+            .finally(() => {
+                document.documentElement.classList.remove('is-theme-transitioning');
+                if (activeTransition === transition) {
+                    activeTransition = null;
+                }
+            });
     });
 }
 
@@ -453,7 +768,7 @@ function initActiveNav() {
     const navLinks = Array.from(document.querySelectorAll('.navbar ul li a[href^="#"]'));
     if (!navLinks.length) return;
 
-    const sectionIds = ['about', 'projects', 'experience', 'contact'];
+    const sectionIds = ['home', 'about', 'projects', 'experience', 'contact'];
     const sections = sectionIds
         .map((id) => document.getElementById(id))
         .filter(Boolean);
@@ -487,14 +802,14 @@ function initActiveNav() {
             return;
         }
 
-        const firstSection = sections[0];
-        if (window.scrollY < 140 && firstSection && firstSection.getBoundingClientRect().top > window.innerHeight * 0.55) {
-            setActive(null);
+        const aboutSection = document.getElementById('about');
+        if (window.scrollY < 140 && aboutSection && aboutSection.getBoundingClientRect().top > window.innerHeight * 0.55) {
+            setActive('home');
             return;
         }
 
         const focusY = window.innerHeight * 0.38;
-        let current = null;
+        let current = 'home';
 
         for (const section of sections) {
             const rect = section.getBoundingClientRect();
@@ -652,6 +967,7 @@ function initCopyEmail() {
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initIntroScreen();
+    initHeroEntrance();
     initProjectPreviews();
     initActiveNav();
     initScrollReveal();
