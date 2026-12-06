@@ -673,7 +673,7 @@ html[data-theme="dark"] .photo-dark {
     margin: 0 auto;
     padding: 96px 0;
     border-top: 1px solid var(--border-hairline);
-    scroll-margin-top: 84px;
+    scroll-margin-top: 0;
 }
 
 .section-index {
