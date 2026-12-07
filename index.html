@@ -150,10 +150,10 @@
 
             <div class="about-actions">
                 <a href="#experience" class="btn btn-outline">Explore Experience &amp; Certificates <i class="fa-solid fa-arrow-right"></i></a>
-                <button type="button" id="openResumeBtn" class="btn btn-outline resume-trigger-btn">
-                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-                    <span>View Resume</span>
-                </button>
+                <a href="Paul-Joseph-Salgado-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline resume-trigger-btn">
+                    <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                    <span>View Resume (PDF)</span>
+                </a>
             </div>
         </section>
 
@@ -407,10 +407,10 @@
                             <span class="tool-card-label">Background &amp; Track Record</span>
                             <span class="tool-card-sub">Experience, Education &amp; Academic Honors</span>
                         </div>
-                        <button type="button" class="btn btn-outline resume-card-btn" data-open-resume>
-                            <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-                            <span>Open Full Resume</span>
-                        </button>
+                        <a href="Paul-Joseph-Salgado-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline resume-card-btn">
+                            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                            <span>View Resume (PDF)</span>
+                        </a>
                     </div>
 
                     <div class="resume-columns">
@@ -480,18 +480,6 @@
                                     <p>Hands-on foundation in computer hardware troubleshooting, system assembly, and basic networking.</p>
                                 </li>
                             </ul>
-
-                            <div class="resume-skills-block">
-                                <span class="resume-skills-label">Additional Hands-On Skills</span>
-                                <div class="resume-skill-tags">
-                                    <span class="tech-tag">Hardware Troubleshooting</span>
-                                    <span class="tech-tag">Basic Networking</span>
-                                    <span class="tech-tag">HTML / CSS / JS</span>
-                                    <span class="tech-tag">Audio Mixer Operation</span>
-                                    <span class="tech-tag">Multimedia</span>
-                                    <span class="tech-tag">Time Management</span>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -572,19 +560,19 @@
                             <span>Antigravity</span>
                         </div>
                         <div class="tool-item" title="Gemini AI">
-                            <i class="fa-solid fa-wand-magic-sparkles tool-fa-icon" aria-hidden="true"></i>
+                            <img src="images/gemini.svg" alt="Gemini AI">
                             <span>Gemini AI</span>
                         </div>
                         <div class="tool-item" title="Claude">
-                            <i class="fa-solid fa-robot tool-fa-icon" aria-hidden="true"></i>
+                            <img src="images/claude.svg" alt="Claude">
                             <span>Claude</span>
                         </div>
                         <div class="tool-item" title="Supabase">
-                            <i class="fa-solid fa-database tool-fa-icon" aria-hidden="true"></i>
+                            <img src="images/supabase.svg" alt="Supabase">
                             <span>Supabase</span>
                         </div>
                         <div class="tool-item" title="Firebase">
-                            <i class="fa-solid fa-fire tool-fa-icon" aria-hidden="true"></i>
+                            <img src="images/firebase.svg" alt="Firebase">
                             <span>Firebase</span>
                         </div>
                         <div class="tool-item" title="VS Code">
@@ -592,7 +580,7 @@
                             <span>VS Code</span>
                         </div>
                         <div class="tool-item" title="GitHub">
-                            <i class="fa-brands fa-github tool-fa-icon" aria-hidden="true"></i>
+                            <img src="images/github.svg" alt="GitHub">
                             <span>GitHub</span>
                         </div>
                         <div class="tool-item" title="Microsoft Excel">
@@ -638,10 +626,10 @@
                 <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
                 <span>Send Email</span>
             </a>
-            <button type="button" class="contact-pill-btn" data-open-resume>
-                <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-                <span>Resume</span>
-            </button>
+            <a href="Paul-Joseph-Salgado-Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-pill-btn">
+                <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                <span>Resume (PDF)</span>
+            </a>
         </div>
 
         <div class="social-links">
@@ -670,133 +658,6 @@
                 <img id="certLightboxImg" class="cert-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
             </div>
             <p id="certLightboxCaption" class="cert-lightbox-caption"></p>
-        </div>
-    </div>
-
-    <!-- Printable Resume Modal -->
-    <div id="resumeModal" class="resume-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="resumeModalTitle">
-        <div class="resume-modal-dialog">
-            <div class="resume-modal-toolbar">
-                <span class="cert-lightbox-label">Curriculum Vitae</span>
-                <div class="resume-toolbar-actions">
-                    <button type="button" id="resumePrintBtn" class="resume-print-btn">
-                        <i class="fa-solid fa-print" aria-hidden="true"></i>
-                        <span>Print / Save PDF</span>
-                    </button>
-                    <button type="button" id="resumeModalClose" class="cert-lightbox-close" aria-label="Close resume">
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="resume-sheet">
-                <div class="resume-sheet-head">
-                    <div>
-                        <h2 id="resumeModalTitle">Paul Joseph A. Salgado</h2>
-                        <p class="resume-sheet-degree">Bachelor of Science in Computer Science &middot; Aspiring AI Automation</p>
-                    </div>
-                    <ul class="resume-sheet-meta">
-                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i> pauljosephsalgado.dev@gmail.com</li>
-                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Naic, Cavite, Philippines</li>
-                        <li><i class="fa-brands fa-github" aria-hidden="true"></i> github.com/paul-yuo</li>
-                        <li><i class="fa-brands fa-facebook" aria-hidden="true"></i> facebook.com/Falluuu</li>
-                    </ul>
-                </div>
-
-                <p class="resume-sheet-summary">
-                    Third-year BS Computer Science student at Cavite State University &ndash; CCAT Campus (Vice President&rsquo;s Lister) building intelligent workflows, AI-assisted systems, and practical automation software. Grounded in hardware troubleshooting, basic networking, multimedia, and disciplined hands-on execution.
-                </p>
-
-                <div class="resume-sheet-section">
-                    <h3>Work &amp; Systems Experience</h3>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>Southcoast Metal Enterprise, Inc. &mdash; OJT Systems Developer</strong>
-                            <span>OJT</span>
-                        </div>
-                        <ul>
-                            <li>Built the SMEI Integrated Management System (POMS 2.0) to automate supply requests, supplier canvassing, purchase orders, and payment slips using Google AI Studio, Gemini AI, and Firebase.</li>
-                        </ul>
-                    </div>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>MCGI Productions &mdash; Production Monitoring Systems</strong>
-                            <span>Volunteer</span>
-                        </div>
-                        <ul>
-                            <li>Developed an offline-resilient web/PWA attendance, broadcast duty, and cryptographic QR check-in application deployed on Vercel and Supabase.</li>
-                        </ul>
-                    </div>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>Jollibee (Robinsons General Trias, Cavite) &mdash; Stock Clerk</strong>
-                            <span>2024</span>
-                        </div>
-                        <ul>
-                            <li>Organized and arranged stock items in storage areas, verified incoming goods deliveries, and maintained FIFO (First In, First Out) stock rotation.</li>
-                        </ul>
-                    </div>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>Contour Optik (Sahud Ulan, Tanza, Cavite) &mdash; Production Operator</strong>
-                            <span>2024</span>
-                        </div>
-                        <ul>
-                            <li>Cleaned and assembled eyeglass frames and lenses and verified product completeness and quality standards.</li>
-                        </ul>
-                    </div>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>Consolidated Training Systems Inc. (CTSI, Tanza, Cavite) &mdash; Filler</strong>
-                            <span>2023</span>
-                        </div>
-                        <ul>
-                            <li>Assisted seaman trainees in executing training tasks and supported fire, safety, and rescue drills.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="resume-sheet-section">
-                    <h3>Education</h3>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>Cavite State University &ndash; CCAT Campus</strong>
-                            <span>2023 &ndash; Present</span>
-                        </div>
-                        <p>Bachelor of Science in Computer Science &middot; Vice President&rsquo;s Lister (AY 2024&ndash;2025 &amp; AY 2025&ndash;2026)</p>
-                    </div>
-                    <div class="resume-entry">
-                        <div class="resume-entry-head">
-                            <strong>Amaya School of Home Industries</strong>
-                            <span>2020 &ndash; 2023</span>
-                        </div>
-                        <p>Computer System Servicing</p>
-                    </div>
-                </div>
-
-                <div class="resume-sheet-grid">
-                    <div class="resume-sheet-section">
-                        <h3>Certificates</h3>
-                        <ul class="resume-compact-list">
-                            <li>Google AI Professional Certificate &mdash; Coursera</li>
-                            <li>Networking Basics, Cybersecurity &amp; Digital Awareness &mdash; Cisco</li>
-                            <li>Responsive Web Design &mdash; freeCodeCamp (Aug 21, 2025)</li>
-                            <li>Build Websites with Figma, HTML &amp; CSS &mdash; Scrimba (Aug 2, 2025)</li>
-                            <li>Learn JavaScript &mdash; Scrimba (Aug 12, 2025)</li>
-                        </ul>
-                    </div>
-                    <div class="resume-sheet-section">
-                        <h3>Skills</h3>
-                        <ul class="resume-compact-list">
-                            <li>AI Workflow Automation &amp; Prompt Engineering (Gemini AI, Claude, Antigravity)</li>
-                            <li>Web &amp; System Development (HTML, CSS, JavaScript, Supabase, Firebase)</li>
-                            <li>Computer Hardware Troubleshooting &amp; Basic Networking</li>
-                            <li>Audio Mixer Operation &amp; Multimedia</li>
-                            <li>Time Management &amp; Operational Discipline</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 

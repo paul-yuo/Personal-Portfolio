@@ -549,6 +549,7 @@ function initCertificateCarousel() {
     let active = 0;
     let isSliding = false;
     let isHovered = false;
+    let isKeyboardFocused = false;
     let isInViewport = true;
     let isLightboxOpen = false;
     let lastTriggerEl = null;
@@ -712,7 +713,7 @@ function initCertificateCarousel() {
 
     function startAutoSlide() {
         stopAutoSlide();
-        if (prefersReducedMotion || isLightboxOpen || isHovered || !isInViewport || document.hidden) return;
+        if (prefersReducedMotion || isLightboxOpen || isHovered || isKeyboardFocused || !isInViewport || document.hidden) return;
         refreshSlider = setInterval(() => {
             slideNext();
         }, AUTO_SLIDE_MS);
@@ -804,6 +805,11 @@ function initCertificateCarousel() {
     if (nextBtn) {
         nextBtn.addEventListener('click', (e) => {
             e.preventDefault();
+            isKeyboardFocused = false;
+            if (e.detail > 0) {
+                isHovered = false;
+                nextBtn.blur();
+            }
             slideNext();
             startAutoSlide();
         });
@@ -812,6 +818,11 @@ function initCertificateCarousel() {
     if (prevBtn) {
         prevBtn.addEventListener('click', (e) => {
             e.preventDefault();
+            isKeyboardFocused = false;
+            if (e.detail > 0) {
+                isHovered = false;
+                prevBtn.blur();
+            }
             slidePrev();
             startAutoSlide();
         });
@@ -820,6 +831,7 @@ function initCertificateCarousel() {
     dots.forEach((li, key) => {
         li.addEventListener('click', () => {
             if (isSliding) return;
+            isKeyboardFocused = false;
             active = key;
             updateDots();
             updateActiveItems();
@@ -828,12 +840,14 @@ function initCertificateCarousel() {
         });
     });
 
-    certificateCard.addEventListener('mouseenter', () => {
+    certificateCard.addEventListener('pointerenter', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         isHovered = true;
         stopAutoSlide();
     });
 
-    certificateCard.addEventListener('mouseleave', () => {
+    certificateCard.addEventListener('pointerleave', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         isHovered = false;
         if (!isLightboxOpen) {
             startAutoSlide();
@@ -847,10 +861,18 @@ function initCertificateCarousel() {
     });
 
     certificateCard.addEventListener('focusin', (e) => {
-        isHovered = true;
-        stopAutoSlide();
         if (certificateCard.scrollLeft !== 0) {
             certificateCard.scrollLeft = 0;
+        }
+        let focusVisible = false;
+        try {
+            focusVisible = e.target.matches(':focus-visible');
+        } catch {
+            focusVisible = false;
+        }
+        if (focusVisible) {
+            isKeyboardFocused = true;
+            stopAutoSlide();
         }
         const focusedItem = e.target.closest('.item');
         if (focusedItem && certificates.contains(focusedItem)) {
@@ -866,7 +888,7 @@ function initCertificateCarousel() {
 
     certificateCard.addEventListener('focusout', (e) => {
         if (!certificateCard.contains(e.relatedTarget)) {
-            isHovered = false;
+            isKeyboardFocused = false;
             if (!isLightboxOpen) {
                 checkInfiniteSnap();
                 startAutoSlide();
@@ -887,6 +909,7 @@ function initCertificateCarousel() {
     certificateCard.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
         isHovered = false;
+        isKeyboardFocused = false;
         handleSwipe();
         if (!isLightboxOpen) {
             startAutoSlide();
@@ -1487,64 +1510,6 @@ function initCopyEmail() {
     });
 }
 
-function initResumeModal() {
-    const modal = document.getElementById('resumeModal');
-    if (!modal) return;
-
-    const closeBtn = document.getElementById('resumeModalClose');
-    const printBtn = document.getElementById('resumePrintBtn');
-    const triggers = document.querySelectorAll('#openResumeBtn, [data-open-resume]');
-    let lastTriggerEl = null;
-
-    function openModal(trigger) {
-        lastTriggerEl = trigger || document.activeElement;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        if (closeBtn) {
-            closeBtn.focus({ preventScroll: true });
-        }
-    }
-
-    function closeModal() {
-        if (!modal.classList.contains('is-open')) return;
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-            lastTriggerEl.focus({ preventScroll: true });
-        }
-        lastTriggerEl = null;
-    }
-
-    triggers.forEach((btn) => {
-        btn.addEventListener('click', () => openModal(btn));
-    });
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
-    }
-
-    if (printBtn) {
-        printBtn.addEventListener('click', () => {
-            window.print();
-        });
-    }
-
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            closeModal();
-        }
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-            e.preventDefault();
-            closeModal();
-        }
-    });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initMobileSidebar();
@@ -1556,5 +1521,4 @@ document.addEventListener('DOMContentLoaded', () => {
     initExperienceAnimations();
     initCopyEmail();
     initCertificateCarousel();
-    initResumeModal();
 });
